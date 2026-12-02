@@ -796,9 +796,9 @@ body.wide { max-width: 1320px; }
 .mouse-art { display: none; }
 @container btnmap (min-width: 600px) {
   .button-grid.group-side.has-art {
-    aspect-ratio: 800 / 460; margin: 0 0 0.25rem;
+    aspect-ratio: 800 / 560; margin: 0 0 0.25rem;
     background: none; box-shadow: none; border-radius: 0;
-    padding: 12.15cqi 7.75cqi 10.85cqi;
+    padding: 19.65cqi 7.75cqi 15.85cqi;
     grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr));
     gap: 0.4cqi 1.5cqi;
   }
@@ -852,7 +852,7 @@ body.wide { max-width: 1320px; }
 .mouse-art .ma-shelf { fill: url(#ma-shelf); stroke: rgb(255 255 255 / 0.05); stroke-width: 1.5; }
 .mouse-art .ma-bezel { fill: #222227; stroke: rgb(255 255 255 / 0.07); stroke-width: 1.5; }
 .mouse-art .ma-well { fill: url(#ma-well); }
-.mouse-art .ma-body { opacity: 0.4; }
+.mouse-art .ma-body { opacity: 0.9; }
 .mouse-art .ma-wheel { fill: #2a2a2f; stroke: rgb(255 255 255 / 0.12); stroke-width: 1.5; }
 .mouse-art .ma-fire { fill: #1c1c20; stroke: rgb(255 255 255 / 0.1); stroke-width: 1.5; }
 .mouse-art .ma-fire-hi { fill: rgb(255 255 255 / 0.08); }
@@ -861,6 +861,12 @@ body.wide { max-width: 1320px; }
 .mouse-art .ma-grip-cell { fill: #1a1a1e; }
 .mouse-art .ma-led, .mouse-art .ma-led-glow { fill: none; stroke: var(--side-led, var(--accent)); stroke-linecap: round; }
 .mouse-art .ma-led { stroke-width: 5; }
+.mouse-art .ma-ring, .mouse-art .ma-ring-glow, .mouse-art .ma-dpi { fill: none; stroke: var(--side-led, var(--accent)); stroke-linecap: round; }
+.mouse-art .ma-ring { stroke-width: 3; }
+.mouse-art .ma-ring-glow { stroke-width: 10; opacity: 0.5; }
+.mouse-art .ma-dpi { stroke-width: 5; }
+.mouse-art .ma-tread { fill: none; stroke: rgb(255 255 255 / 0.14); stroke-width: 3; stroke-linecap: round; }
+.mouse-art .ma-lip { fill: none; stroke: rgb(255 255 255 / 0.1); stroke-width: 2; }
 .mouse-art .ma-led-glow { stroke-width: 14; opacity: 0.55; }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="play"]) .mouse-art .ma-shell-hi { stop-color: #ffffff; }
@@ -883,7 +889,9 @@ body.wide { max-width: 1320px; }
   :root:not([data-theme="play"]) .mouse-art .ma-grip-bg { fill: #d9dde3; }
   :root:not([data-theme="play"]) .mouse-art .ma-grip-cell { fill: #eef0f3; }
   :root:not([data-theme="play"]) .mouse-art .ma-led { stroke-width: 4; }
-  :root:not([data-theme="play"]) .mouse-art .ma-led-glow { display: none; }
+  :root:not([data-theme="play"]) .mouse-art :is(.ma-led-glow, .ma-ring-glow) { display: none; }
+  :root:not([data-theme="play"]) .mouse-art .ma-tread { stroke: rgb(21 23 28 / 0.2); }
+  :root:not([data-theme="play"]) .mouse-art .ma-lip { stroke: rgb(255 255 255 / 0.95); }
 }
 :root[data-theme="pro"] .mouse-art .ma-shell-hi { stop-color: #ffffff; }
 :root[data-theme="pro"] .mouse-art .ma-shell-mid { stop-color: #eceef1; }
@@ -905,7 +913,9 @@ body.wide { max-width: 1320px; }
 :root[data-theme="pro"] .mouse-art .ma-grip-bg { fill: #d9dde3; }
 :root[data-theme="pro"] .mouse-art .ma-grip-cell { fill: #eef0f3; }
 :root[data-theme="pro"] .mouse-art .ma-led { stroke-width: 4; }
-:root[data-theme="pro"] .mouse-art .ma-led-glow { display: none; }
+:root[data-theme="pro"] .mouse-art :is(.ma-led-glow, .ma-ring-glow) { display: none; }
+:root[data-theme="pro"] .mouse-art .ma-tread { stroke: rgb(21 23 28 / 0.2); }
+:root[data-theme="pro"] .mouse-art .ma-lip { stroke: rgb(255 255 255 / 0.95); }
 @media (forced-colors: active) { .mouse-art { display: none !important; } }
 
 /* Settings under the buttons: DPI · LED · Polling. */
