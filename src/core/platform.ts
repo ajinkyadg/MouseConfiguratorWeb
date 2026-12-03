@@ -95,3 +95,26 @@ export const WEBHID_UNAVAILABLE_MESSAGE =
 export function isWebHidAvailable(): boolean {
   return typeof navigator !== "undefined" && "hid" in navigator && navigator.hid != null;
 }
+
+// --- Linux: the browser can't open the mouse -------------------------------
+
+// On most Linux systems /dev/hidraw* nodes belong to root, so Chrome lists
+// the mouse in its chooser but open() fails with "Failed to open the
+// device." A udev rule tagging the mouse's hidraw nodes "uaccess" fixes it;
+// the steps are on /redragon-mouse-linux, which the page links to.
+export function isOpenRefusedError(err: unknown): boolean {
+  const message = err instanceof Error ? err.message : String(err);
+  return /failed to open the device/i.test(message);
+}
+
+// Desktop Linux only: ChromeOS and Android report Linux too but manage
+// device access themselves, so a udev rule means nothing there.
+export function isDesktopLinux(): boolean {
+  if (/android|cros/i.test(navigator.userAgent)) return false;
+  return detectDesktopOS() === "linux";
+}
+
+export const LINUX_OPEN_BLOCK_EXPLANATION =
+  "Linux didn't let the browser open the mouse. Most Linux systems only let root open a mouse's " +
+  "raw HID device, so Chrome needs a one-time udev rule first. The steps, including Steam Deck " +
+  "and Flatpak browsers, are at https://mouseconfig.app/redragon-mouse-linux";

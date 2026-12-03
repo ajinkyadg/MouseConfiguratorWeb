@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Redragon Mouse Software for Linux: M913 &amp; M908 Setup | MouseConfig</title>
+    <meta name="description" content="Set up a Redragon M913 or M908 on Linux or SteamOS. One udev rule lets Chrome reach the mouse, then remap buttons, DPI and RGB in your browser. Free." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://mouseconfig.app/redragon-mouse-linux" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="MouseConfig" />
+    <meta property="og:title" content="Redragon Mouse Software for Linux: M913 &amp; M908 Setup" />
+    <meta property="og:description" content="Redragon only makes Windows software. Configure the M913 or M908 on Linux or a Steam Deck from your browser, after a one-time udev rule." />
+    <meta property="og:url" content="https://mouseconfig.app/redragon-mouse-linux" />
+    <meta property="og:image" content="https://mouseconfig.app/brand/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MouseConfig: Redragon mouse software for Mac, Linux and Windows, in your browser" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://mouseconfig.app/brand/share.png" />
+    <meta name="twitter:title" content="Redragon Mouse Software for Linux: M913 &amp; M908 Setup" />
+    <meta name="twitter:description" content="Configure a Redragon M913 or M908 on Linux or SteamOS from your browser, after a one-time udev rule." />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Redragon Mouse Software for Linux: How to Set Up the M913 and M908",
+            "description": "Redragon only makes Windows software. How to configure the M913 and M908 on Linux and SteamOS in the browser, with the one-time udev rule Chrome needs.",
+            "datePublished": "2026-12-03",
+            "author": { "@type": "Organization", "name": "Panther Tech" },
+            "publisher": { "@type": "Organization", "name": "Panther Tech" },
+            "mainEntityOfPage": "https://mouseconfig.app/redragon-mouse-linux"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              { "@type": "Question", "name": "Is there Redragon mouse software for Linux?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Redragon only makes Windows software. MouseConfig configures the M913 and M908 from Chrome, Edge or Brave on Linux, after a one-time udev rule that lets the browser reach the mouse." } },
+              { "@type": "Question", "name": "Why does Connect fail with \"Failed to open the device\" on Linux?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Most Linux systems only let root open a mouse's raw HID device. Add the udev rule from this guide, reload the rules and plug the mouse in again." } },
+              { "@type": "Question", "name": "Does it work on a Steam Deck?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Yes, in desktop mode. Add the udev rule, and because Chrome from the Discover store is a Flatpak, also allow it to see devices with flatpak override." } },
+              { "@type": "Question", "name": "How do I undo it?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Delete /etc/udev/rules.d/70-mouseconfig-redragon.rules and reload the udev rules. Settings already saved on the mouse stay on it." } }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <link rel="icon" href="/brand/mark.svg" type="image/svg+xml" />
+    <script>
+      /* Theme before first paint, so neither face ever flashes: the stored
+         choice if there is one, otherwise Pro — the brand's default face. */
+      (function () {
+        var theme = null;
+        try { theme = localStorage.getItem("mouseconfig.theme"); } catch (e) { /* blocked storage */ }
+        document.documentElement.setAttribute("data-theme", theme === "play" ? "play" : "pro");
+      })();
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      article p { font-size: var(--fs-md); line-height: 1.7; color: var(--text); margin: 0 0 1rem; max-width: 68ch; }
+      article h2 { font-size: 1.0625rem; font-weight: 650; color: var(--text); text-transform: none; letter-spacing: -0.005em; margin: 1.75rem 0 0.5rem; }
+      article ul, article ol { font-size: var(--fs-md); line-height: 1.7; color: var(--text); max-width: 68ch; padding-inline-start: 1.25rem; margin: 0 0 1rem; }
+      article li { margin-bottom: 0.35rem; }
+      article h3 { font-size: 1rem; font-weight: 650; margin: 1.25rem 0 0.35rem; }
+      article pre { max-width: 100%; overflow-x: auto; padding: 0.75rem 0.9rem; margin: 0 0 1rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2, var(--surface)); font-size: var(--fs-sm); line-height: 1.55; }
+      article pre code { white-space: pre; }
+      .cta-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
+    </style>
+  </head>
+  <body>
+    <nav class="site-nav" aria-label="Main">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="currentColor"/><g stroke="var(--on-accent)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 13c-8.2 0-13.5 6.2-13.5 14.5v9C18.5 45 23.8 51 32 51s13.5-6 13.5-14.5v-9C45.5 19.2 40.2 13 32 13Z"/><path d="M18.8 32.4h26.4"/><path d="M32 20.5v6"/></g><g fill="var(--on-accent)"><circle cx="12" cy="27" r="2.1"/><circle cx="12" cy="33.5" r="2.1"/><circle cx="12" cy="40" r="2.1"/></g></svg></span><span class="brand-name">MouseConfig</span></a>
+      <ul class="nav-menus">
+        <li><details class="dropdown nav-menu">
+          <summary>Configure</summary>
+          <div class="dropdown-panel"><ul>
+            <li><a class="dropdown-item nav-item" href="/"><span class="nav-item-title">M913 Impact Elite</span><span class="nav-item-desc">Configure DPI, buttons, and RGB</span></a></li>
+            <li><a class="dropdown-item nav-item" href="/m908"><span class="nav-item-title">M908 Impact</span><span class="nav-item-desc">Five onboard profiles, buttons, DPI and RGB</span></a></li>
+          </ul></div>
+        </details></li>
+        <li><details class="dropdown nav-menu">
+          <summary>Tools</summary>
+          <div class="dropdown-panel"><ul>
+            <li><a class="dropdown-item nav-item" href="/dpi-checker"><span class="nav-item-title">DPI checker</span><span class="nav-item-desc">Measure your mouse's real DPI</span></a></li>
+            <li><a class="dropdown-item nav-item" href="/sensitivity-converter"><span class="nav-item-title">Sensitivity converter</span><span class="nav-item-desc">Keep your aim when you change DPI or game</span></a></li>
+            <li><a class="dropdown-item nav-item" href="/jmk-decoder"><span class="nav-item-title">.jmk file decoder</span><span class="nav-item-desc">Read a Redragon Windows profile on Mac or Linux</span></a></li>
+            <li><a class="dropdown-item nav-item" href="/mmo-trainer"><span class="nav-item-title">MMO mouse trainer</span><span class="nav-item-desc">Learn your 12 side buttons by feel</span></a></li>
+            <li><a class="dropdown-item nav-item" href="/typing-test"><span class="nav-item-title">Typing speed test</span><span class="nav-item-desc">Check your WPM and most-missed keys</span></a></li>
+          </ul></div>
+        </details></li>
+        <li><details class="dropdown nav-menu is-active">
+          <summary>Guides</summary>
+          <div class="dropdown-panel"><ul>
+            <li><a class="dropdown-item nav-item" href="/productivity-setup"><span class="nav-item-title">Productivity button mapping</span><span class="nav-item-desc">Set up the M913's 12 side buttons for work</span></a></li>
+            <li><a class="dropdown-item nav-item" href="/redragon-m913-mac"><span class="nav-item-title">M913 software for Mac</span><span class="nav-item-desc">Set up the M913 on a Mac without Windows</span></a></li>
+            <li><a class="dropdown-item nav-item" href="/redragon-mouse-linux" aria-current="page"><span class="nav-item-title">Redragon software for Linux</span><span class="nav-item-desc">Set up the M913 or M908 on Linux or Steam Deck</span></a></li>
+          </ul></div>
+        </details></li>
+      </ul>
+      <div class="theme-switch" role="radiogroup" aria-label="Site theme">
+        <button type="button" role="radio" aria-checked="true" tabindex="0" data-theme-value="play">
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M11.6 1.8 4 11.6h4.2L8.4 18.2 16 8.4h-4.3l-.1-6.6Z"/></svg>
+          <span class="theme-label">Play</span>
+        </button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-theme-value="pro">
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.2" y="6.2" width="15.6" height="11" rx="2"/><path d="M7.2 6.2V4.6a1.6 1.6 0 0 1 1.6-1.6h2.4a1.6 1.6 0 0 1 1.6 1.6v1.6M2.2 10.6h15.6"/></svg>
+          <span class="theme-label">Pro</span>
+        </button>
+      </div>
+    </nav>
+    <header>
+      <div>
+        <p class="eyebrow">Guide</p>
+        <h1>Redragon Mouse Software for Linux</h1>
+        <p>Redragon only makes Windows software for its mice. On Linux, including a Steam Deck, you can set up the M913 and M908 in your browser instead, after one copy-paste step that lets the browser reach the mouse.</p>
+        <p><a class="btn primary" href="/">Open the M913 configurator →</a> <a class="btn" href="/m908">M908 configurator</a></p>
+      </div>
+    </header>
+
+    <main id="main">
+
+    <section>
+      <article>
+        <p>
+          <a href="/">MouseConfig</a> is a free configurator that runs in Chrome and
+          talks to the mouse over WebHID. It remaps the buttons and sets DPI,
+          polling rate and lighting, and writes them to the mouse itself, so they
+          keep working on any computer. There's nothing to install, but Linux
+          needs one thing first.
+        </p>
+
+        <h2>Why Linux needs a setup step</h2>
+        <p>
+          To change a mouse's settings, the browser opens the mouse's raw HID
+          device (<code>/dev/hidraw…</code>). On most Linux systems only root can
+          open those, so Connect fails with &ldquo;Failed to open the device&rdquo;
+          even though the mouse shows up in the browser's list. A udev rule fixes
+          that for these mice only: it gives whoever is signed in at the
+          computer access to them, the same way Linux already handles sound cards
+          and webcams.
+        </p>
+
+        <h2>What you need</h2>
+        <ul>
+          <li><strong>Chrome, Chromium, Edge or Brave.</strong> Firefox doesn't support WebHID, the technology the page uses to reach the mouse.</li>
+          <li><strong>The mouse plugged in</strong> with its USB cable. The M913's 2.4 GHz receiver works too.</li>
+          <li><strong>Your password for <code>sudo</code></strong>, once, to add the rule.</li>
+        </ul>
+
+        <h2>Step 1: add the udev rule</h2>
+        <p>Open a terminal and paste this. It creates one rule file covering the M913 (cable and receiver) and the M908, then reloads the rules:</p>
+        <pre><code>sudo tee /etc/udev/rules.d/70-mouseconfig-redragon.rules &gt;/dev/null &lt;&lt;'EOF'
+# Redragon M913 Impact Elite: cable and 2.4 GHz receiver
+KERNEL=="hidraw*", ATTRS{idVendor}=="25a7", ATTRS{idProduct}=="fa07", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="25a7", ATTRS{idProduct}=="fa08", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="f55d", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="f55e", TAG+="uaccess"
+# Redragon M908 Impact
+KERNEL=="hidraw*", ATTRS{idVendor}=="04d9", ATTRS{idProduct}=="fc4d", TAG+="uaccess"
+EOF
+sudo udevadm control --reload-rules &amp;&amp; sudo udevadm trigger</code></pre>
+        <p>
+          The M913 comes in two hardware versions with different USB IDs, which is
+          why it has four lines. The file name starts with 70 so it runs before
+          the step that hands devices to the signed-in user.
+        </p>
+
+        <h2>Step 2: plug the mouse in again</h2>
+        <p>Unplug the mouse or its receiver and plug it back in, so the new rule applies to it.</p>
+
+        <h2>Step 3: connect</h2>
+        <ol>
+          <li>Open the <a href="/">M913 configurator</a> or the <a href="/m908">M908 configurator</a> in Chrome.</li>
+          <li>Click <strong>Connect</strong> and pick the mouse in the browser's device list.</li>
+          <li>Change buttons, DPI and lighting, then click <strong>Apply to mouse</strong>.</li>
+        </ol>
+
+        <h2>Flatpak browsers</h2>
+        <p>
+          A browser installed as a Flatpak (from Flathub, GNOME Software or KDE
+          Discover) runs in a sandbox that hides USB devices, even with the rule in
+          place. Let it see them, then restart the browser:
+        </p>
+        <pre><code>flatpak override --user --device=all com.google.Chrome</code></pre>
+        <p>
+          For other browsers, use <code>org.chromium.Chromium</code>,
+          <code>com.brave.Browser</code> or <code>com.microsoft.Edge</code>.
+          Run <code>flatpak list --app</code> to see which you have.
+        </p>
+        <p>
+          Ubuntu's Snap version of Chromium is also sandboxed and may not reach the
+          mouse. If Connect still fails there, install Google Chrome's .deb package instead.
+        </p>
+
+        <h2>Steam Deck (SteamOS)</h2>
+        <ol>
+          <li>Switch to <strong>Desktop Mode</strong> and open <strong>Konsole</strong>.</li>
+          <li>If you've never set a password, run <code>passwd</code> to set one. <code>sudo</code> needs it.</li>
+          <li>Run the Step 1 command. Files in <code>/etc</code> are kept across SteamOS updates.</li>
+          <li>Chrome from the Discover store is a Flatpak, so also run the <code>flatpak override</code> command above.</li>
+          <li>Plug the mouse in again, open MouseConfig in Chrome and connect.</li>
+        </ol>
+
+        <h2>If it still doesn't connect</h2>
+        <ul>
+          <li><strong>Check the mouse's USB ID.</strong> <code>lsusb | grep -iE '25a7|3554|04d9'</code> should list it. If it shows a different ID, the rule doesn't cover your model; <a href="https://github.com/ajinkyadg/MouseConfiguratorWeb/issues" target="_blank" rel="noopener noreferrer" aria-label="Open an issue on GitHub (opens in a new tab)">open an issue</a> with that line.</li>
+          <li><strong>Check the rule applied.</strong> With the mouse plugged in, <code>ls -l /dev/hidraw*</code> followed by <code>getfacl /dev/hidraw3</code> (use a number from the list) should show your user name with <code>rw</code> on the mouse's devices.</li>
+          <li><strong>No systemd-logind?</strong> On a few minimal distributions <code>uaccess</code> does nothing. Replace <code>TAG+="uaccess"</code> with <code>MODE="0660", GROUP="input"</code> on each line, and add yourself to the input group.</li>
+        </ul>
+
+        <h2>Common questions</h2>
+        <h3>Is the rule safe?</h3>
+        <p>It covers only these Redragon mice, and only for the person signed in at the computer. It lets programs you run read and write the mouse's raw reports, which is what the configurator needs. It doesn't change anything for other devices or other users.</p>
+        <h3>How do I undo it?</h3>
+        <p>Run <code>sudo rm /etc/udev/rules.d/70-mouseconfig-redragon.rules</code>, then the <code>udevadm</code> line from Step 1. Settings you've already applied stay on the mouse.</p>
+        <h3>Do I need the browser every time I use the mouse?</h3>
+        <p>No. Settings are saved on the mouse, so it keeps your buttons, DPI and lighting on any computer, with nothing running. You only come back to change them.</p>
+        <h3>Is anything uploaded?</h3>
+        <p>No. The page works entirely in your browser; there's no account and nothing about your mouse or profiles leaves your machine.</p>
+      </article>
+    </section>
+
+    <section class="cta-row">
+      <p class="prose-muted" style="margin: 0;">
+        Rule added? Pick your mouse.
+      </p>
+      <p style="margin: 0;"><a class="btn primary" href="/">M913 configurator →</a> <a class="btn" href="/m908">M908 configurator →</a></p>
+    </section>
+    </main>
+
+    <footer>
+      <p>MouseConfig is an independent project by Panther Tech. Not affiliated with, endorsed by, or sponsored by Redragon — brand and model names are used only to identify the hardware this tool configures.</p>
+      <p>Pages: <a href="/">M913 configurator</a> · <a href="/m908">M908 configurator</a> · <a href="/dpi-checker">DPI checker</a> · <a href="/sensitivity-converter">Sensitivity converter</a> · <a href="/jmk-decoder">.jmk file decoder</a> · <a href="/mmo-trainer">MMO mouse trainer</a> · <a href="/typing-test">Typing speed test</a> · <a href="/productivity-setup">Productivity button mapping</a> · <a href="/redragon-m913-mac">M913 software for Mac</a> · <a href="/redragon-mouse-linux">Redragon software for Linux</a></p>
+      <p>Legal: <a href="/privacy">Privacy policy</a> · <a href="/terms">Terms of use</a></p>
+    </footer>
+    <script type="module" src="/src/site-nav.ts"></script>
+  </body>
+</html>

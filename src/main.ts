@@ -19,7 +19,10 @@ import {
   isMacOS,
   isWriteRefusedError,
   isWebHidAvailable,
+  isOpenRefusedError,
+  isDesktopLinux,
   detectDesktopOS,
+  LINUX_OPEN_BLOCK_EXPLANATION,
   MACOS_WRITE_BLOCK_EXPLANATION,
   WEBHID_UNAVAILABLE_MESSAGE,
   type DesktopOS,
@@ -331,6 +334,7 @@ connectBtn.addEventListener("click", async () => {
   } catch (err) {
     log(`Connect failed: ${(err as Error).message}`);
     announce(`Connect failed: ${(err as Error).message}`, "warning");
+    if (isOpenRefusedError(err) && isDesktopLinux()) revealLinuxTip();
   }
   batteryEl.textContent = "";
   updateBatteryRow();
@@ -346,6 +350,14 @@ connectBtn.addEventListener("click", async () => {
 // follows a shared #macos link. Writes work without it on many macOS 26.6.2
 // machines, and nobody should run a browser as admin unless they must.
 const macosTip = document.querySelector<HTMLDetailsElement>("#macos");
+// Linux: shown when the browser can't open the mouse, which a udev rule
+// fixes (see isOpenRefusedError). The tip links the setup guide.
+function revealLinuxTip() {
+  const tip = document.querySelector<HTMLParagraphElement>("#linux-tip");
+  if (tip) tip.hidden = false;
+  log(LINUX_OPEN_BLOCK_EXPLANATION);
+}
+
 function revealMacosTip() {
   if (!macosTip) return;
   macosTip.hidden = false;

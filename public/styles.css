@@ -1195,6 +1195,8 @@ input[type="number"], output, #log { font-variant-numeric: tabular-nums; }
 .tool-head-main { flex: 1 1 26rem; min-inline-size: 0; }
 .tool-title { font-size: var(--fs-lg); margin: 0; }
 .tool-header #status { margin-top: 0.35rem; max-inline-size: none; }
+.linux-tip { margin: 0.4rem 0 0; font-size: var(--fs-sm); color: var(--text-secondary); max-inline-size: 60ch; }
+.linux-tip[hidden] { display: none; }
 @media (max-width: 600px) { .tool-head-main { flex: 0 0 auto; } }
 .tool-mouse { padding: 0; }
 .tool-mouse .mouse-bar-label { color: var(--text-secondary); }

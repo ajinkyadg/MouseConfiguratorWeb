@@ -38,7 +38,7 @@ import {
   type KeyValueStorage,
   type M908ProfileSet,
 } from "./profiles/m908-profile-store";
-import { detectDesktopOS, isWebHidAvailable, WEBHID_UNAVAILABLE_MESSAGE } from "./core/platform";
+import { detectDesktopOS, isDesktopLinux, isOpenRefusedError, isWebHidAvailable, LINUX_OPEN_BLOCK_EXPLANATION, WEBHID_UNAVAILABLE_MESSAGE } from "./core/platform";
 import { buildShareUrl, readM908Share } from "./profiles/share-link";
 import { m908ProfileSwatch } from "./profiles/m908-swatch";
 import { setSideInk } from "./side-ink";
@@ -702,6 +702,15 @@ showActionReferenceBtn.addEventListener("click", () => {
 
 // --- Connect ---
 
+// Linux: shown when the browser can't open the mouse, which a udev rule
+// fixes (see isOpenRefusedError). The tip links the setup guide.
+function revealLinuxTip() {
+  const tip = document.querySelector<HTMLParagraphElement>("#linux-tip");
+  if (tip) tip.hidden = false;
+  log(LINUX_OPEN_BLOCK_EXPLANATION);
+}
+
+
 connectBtn.addEventListener("click", async () => {
   try {
     const devices = await requestM908();
@@ -724,6 +733,7 @@ connectBtn.addEventListener("click", async () => {
   } catch (err) {
     log(`Connect failed: ${err instanceof Error ? err.message : String(err)}`);
     announce(`Connect failed: ${err instanceof Error ? err.message : String(err)}`, "warning");
+    if (isOpenRefusedError(err) && isDesktopLinux()) revealLinuxTip();
   }
 });
 
